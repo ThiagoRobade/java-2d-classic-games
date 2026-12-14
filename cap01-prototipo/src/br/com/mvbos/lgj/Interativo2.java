@@ -2,24 +2,21 @@ package br.com.mvbos.lgj;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 
 public class Interativo2 extends JFrame {
+    private static final long serialVersionUID = 1L;
 
-    private JPanel tela;
+    private final JPanel tela;
     private int px;
     private int py;
     private boolean jogando = true;
-    private final int FPS = 1000 / 20; // 50ms
-    private boolean[] controleTecla = new boolean[4];
+    private static final int FPS = 1000 / 20;
+    private final boolean[] controleTecla = new boolean[4];
 
     public Interativo2() {
-        this.addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
+        this.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
                 setaTecla(e.getKeyCode(), false);
@@ -32,8 +29,11 @@ public class Interativo2 extends JFrame {
         });
 
         tela = new JPanel() {
+            private static final long serialVersionUID = 1L;
+
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 g.setColor(Color.WHITE);
                 g.fillRect(0, 0, tela.getWidth(), tela.getHeight());
 
@@ -78,29 +78,25 @@ public class Interativo2 extends JFrame {
         }
     }
 
-    private void setaTecla(int tecla, boolean pressionada) {
+    private void setaTecla(final int tecla, final boolean pressionada) {
         switch (tecla) {
-            case KeyEvent.VK_ESCAPE:
+            case KeyEvent.VK_ESCAPE -> {
                 jogando = false;
                 dispose();
-                break;
-            case KeyEvent.VK_UP:
+            }
+            case KeyEvent.VK_UP ->
                 controleTecla[0] = pressionada;
-                break;
-            case KeyEvent.VK_DOWN:
+            case KeyEvent.VK_DOWN ->
                 controleTecla[1] = pressionada;
-                break;
-            case KeyEvent.VK_LEFT:
+            case KeyEvent.VK_LEFT ->
                 controleTecla[2] = pressionada;
-                break;
-            case KeyEvent.VK_RIGHT:
+            case KeyEvent.VK_RIGHT ->
                 controleTecla[3] = pressionada;
-                break;
         }
     }
 
     public static void main(String[] args) {
-        Interativo2 jogo = new Interativo2();
+        var jogo = new Interativo2();
         jogo.inicia();
     }
 }

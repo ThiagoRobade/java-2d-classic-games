@@ -1,6 +1,7 @@
 package br.com.mvbos.lgj.base;
 
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Graphics2D;
 
 public class Elemento {
 
@@ -15,7 +16,7 @@ public class Elemento {
     public Elemento() {
     }
 
-    public Elemento(int px, int py, int largura, int altura) {
+    public Elemento(final int px, final int py, final int largura, final int altura) {
         this.px = px;
         this.py = py;
         this.largura = largura;
@@ -25,15 +26,15 @@ public class Elemento {
     public void atualiza() {
     }
 
-    public void desenha(Graphics2D g) {
+    public void desenha(final Graphics2D g) {
         g.drawRect(px, py, largura, altura);
     }
 
-    public void incPx(int x) {
+    public void incPx(final int x) {
         px = px + x;
     }
 
-    public void incPy(int y) {
+    public void incPy(final int y) {
         py = py + y;
     }
 
@@ -41,7 +42,7 @@ public class Elemento {
         return largura;
     }
 
-    public void setLargura(int largura) {
+    public void setLargura(final int largura) {
         this.largura = largura;
     }
 
@@ -49,7 +50,7 @@ public class Elemento {
         return altura;
     }
 
-    public void setAltura(int altura) {
+    public void setAltura(final int altura) {
         this.altura = altura;
     }
 
@@ -57,7 +58,7 @@ public class Elemento {
         return px;
     }
 
-    public void setPx(int px) {
+    public void setPx(final int px) {
         this.px = px;
     }
 
@@ -65,7 +66,7 @@ public class Elemento {
         return py;
     }
 
-    public void setPy(int py) {
+    public void setPy(final int py) {
         this.py = py;
     }
 
@@ -73,7 +74,7 @@ public class Elemento {
         return vel;
     }
 
-    public void setVel(int vel) {
+    public void setVel(final int vel) {
         this.vel = vel;
     }
 
@@ -81,7 +82,7 @@ public class Elemento {
         return ativo;
     }
 
-    public void setAtivo(boolean ativo) {
+    public void setAtivo(final boolean ativo) {
         this.ativo = ativo;
     }
 
@@ -89,7 +90,7 @@ public class Elemento {
         return cor;
     }
 
-    public void setCor(Color cor) {
+    public void setCor(final Color cor) {
         this.cor = cor;
     }
 }

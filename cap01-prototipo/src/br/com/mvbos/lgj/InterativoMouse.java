@@ -2,22 +2,26 @@ package br.com.mvbos.lgj;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
 public class InterativoMouse extends JFrame {
+    private static final long serialVersionUID = 1L;
 
-    private JPanel tela;
+    private final JPanel tela;
     private int px;
     private int py;
     private Point mouseClick = new Point();
     private boolean jogando = true;
-    private final int FPS = 1000 / 20; // 50ms
+    private static final int FPS = 1000 / 20;
 
     public InterativoMouse() {
         tela = new JPanel() {
+            private static final long serialVersionUID = 1L;
+
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 g.setColor(Color.WHITE);
                 g.fillRect(0, 0, tela.getWidth(), tela.getHeight());
 
@@ -30,23 +34,7 @@ public class InterativoMouse extends JFrame {
             }
         };
 
-        tela.addMouseListener(new MouseListener() {
-            @Override
-            public void mouseReleased(MouseEvent e) {
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-            }
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-            }
-
+        tela.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 mouseClick = e.getPoint();
@@ -77,7 +65,7 @@ public class InterativoMouse extends JFrame {
     }
 
     public static void main(String[] args) {
-        InterativoMouse jogo = new InterativoMouse();
+        var jogo = new InterativoMouse();
         jogo.inicia();
     }
 }

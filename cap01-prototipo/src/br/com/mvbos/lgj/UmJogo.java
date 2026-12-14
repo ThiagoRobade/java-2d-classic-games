@@ -2,15 +2,19 @@ package br.com.mvbos.lgj;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
+import java.io.Serializable;
 import java.util.Random;
 
 public class UmJogo extends JFrame {
+    private static final long serialVersionUID = 1L;
 
-    private final int FPS = 1000 / 20; // 50ms
+    private static final int FPS = 1000 / 20;
 
-    class Elemento {
+    class Elemento implements Serializable {
+        private static final long serialVersionUID = 1L;
+
         public int x, y, largura, altura;
         public float velocidade;
 
@@ -22,24 +26,20 @@ public class UmJogo extends JFrame {
         }
     }
 
-    private JPanel tela;
+    private final JPanel tela;
     private boolean jogando = true;
     private boolean fimDeJogo = false;
-    private Elemento tiro;
-    private Elemento jogador;
-    private Elemento[] blocos;
+    private final Elemento tiro;
+    private final Elemento jogador;
+    private final Elemento[] blocos;
     private int pontos;
-    private int larg = 50; // Largura padrão
-    private int linhaLimite = 350;
-    private Random r = new Random();
-    private boolean[] controleTecla = new boolean[4];
+    private static final int LARGURA_BLOCO = 50;
+    private static final int LINHA_LIMITE = 350;
+    private final Random r = new Random();
+    private final boolean[] controleTecla = new boolean[4];
 
     public UmJogo() {
-        this.addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
+        this.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
                 setaTecla(e.getKeyCode(), false);
@@ -52,13 +52,13 @@ public class UmJogo extends JFrame {
         });
 
         tiro = new Elemento(0, 0, 1, 0);
-        jogador = new Elemento(0, 0, larg, larg);
+        jogador = new Elemento(0, 0, LARGURA_BLOCO, LARGURA_BLOCO);
         jogador.velocidade = 5;
 
         blocos = new Elemento[5];
         for (int i = 0; i < blocos.length; i++) {
-            int espaco = i * larg + 10 * (i + 1);
-            blocos[i] = new Elemento(espaco, 0, larg, larg);
+            int espaco = i * LARGURA_BLOCO + 10 * (i + 1);
+            blocos[i] = new Elemento(espaco, 0, LARGURA_BLOCO, LARGURA_BLOCO);
             blocos[i].velocidade = 1;
         }
 
@@ -67,6 +67,7 @@ public class UmJogo extends JFrame {
 
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 g.setColor(Color.WHITE);
                 g.fillRect(0, 0, tela.getWidth(), tela.getHeight());
 
@@ -77,12 +78,12 @@ public class UmJogo extends JFrame {
                 g.fillRect(jogador.x, jogador.y, jogador.largura, jogador.altura);
 
                 g.setColor(Color.BLUE);
-                for (Elemento bloco : blocos) {
+                for (var bloco : blocos) {
                     g.fillRect(bloco.x, bloco.y, bloco.largura, bloco.altura);
                 }
 
                 g.setColor(Color.GRAY);
-                g.drawLine(0, linhaLimite, tela.getWidth(), linhaLimite);
+                g.drawLine(0, LINHA_LIMITE, tela.getWidth(), LINHA_LIMITE);
 
                 g.drawString("Pontos: " + pontos, 0, 10);
             }
@@ -133,8 +134,8 @@ public class UmJogo extends JFrame {
         tiro.y = 0;
         tiro.x = jogador.x + jogador.largura / 2;
 
-        for (Elemento bloco : blocos) {
-            if (bloco.y > linhaLimite) {
+        for (var bloco : blocos) {
+            if (bloco.y > LINHA_LIMITE) {
                 fimDeJogo = true;
                 break;
             }
@@ -157,36 +158,29 @@ public class UmJogo extends JFrame {
         pontos = pontos + blocos.length;
     }
 
-    private boolean colide(Elemento a, Elemento b) {
-        if (a.x + a.largura >= b.x && a.x <= b.x + b.largura) {
-            return true;
-        }
-        return false;
+    private boolean colide(final Elemento a, final Elemento b) {
+        return a.x + a.largura >= b.x && a.x <= b.x + b.largura;
     }
 
-    private void setaTecla(int tecla, boolean pressionada) {
+    private void setaTecla(final int tecla, final boolean pressionada) {
         switch (tecla) {
-            case KeyEvent.VK_ESCAPE:
+            case KeyEvent.VK_ESCAPE -> {
                 jogando = false;
                 dispose();
-                break;
-            case KeyEvent.VK_UP:
+            }
+            case KeyEvent.VK_UP ->
                 controleTecla[0] = pressionada;
-                break;
-            case KeyEvent.VK_DOWN:
+            case KeyEvent.VK_DOWN ->
                 controleTecla[1] = pressionada;
-                break;
-            case KeyEvent.VK_LEFT:
+            case KeyEvent.VK_LEFT ->
                 controleTecla[2] = pressionada;
-                break;
-            case KeyEvent.VK_RIGHT:
+            case KeyEvent.VK_RIGHT ->
                 controleTecla[3] = pressionada;
-                break;
         }
     }
 
     public static void main(String[] args) {
-        UmJogo jogo = new UmJogo();
+        var jogo = new UmJogo();
         jogo.inicia();
     }
 }

@@ -3,14 +3,18 @@ import javax.swing.*;
 import java.awt.*;
 
 public class Janela extends JFrame {
+    private static final long serialVersionUID = 1L;
 
-    private JPanel tela;
+    private final JPanel tela;
 
     public Janela() {
 
         tela = new JPanel() {
+            private static final long serialVersionUID = 1L;
+
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 // TODO: A pintura ocorre aqui
             }
         };

@@ -12,8 +12,7 @@
 
 [Sobre o Projeto](#-sobre-o-projeto) •
 [Estrutura do Repositório](#-estrutura-do-repositório) •
-[Progresso & Jogos](#-progresso--jogos) •
-[Como Executar](#-como-executar)
+[Requisitos](#requisitos)
 
 </div>
 
@@ -51,3 +50,20 @@ java-2d-classic-games/
 ├── cap08-nave-quebrada/      # AffineTransform, rotação, escala e ângulos
 ├── cap09-asteroids/          # Física vetorial, zoom, animação de sprites e FPS
 └── cap10-desafios/           # Implementações extras e soluções dos desafios
+```
+
+## Requisitos
+
+- JDK 25 (LTS). O projeto não usa Maven ou Gradle.
+- No IntelliJ IDEA, configure `temurin-25` (ou outro JDK 25 instalado) como **Project SDK** e selecione **Language level 25**. Os módulos `base` e `cap01-prototipo` já estão configurados para esse nível.
+
+Para compilar e executar o protótipo pelo terminal, na raiz do repositório:
+
+```bash
+mkdir -p out/base out/cap01
+javac -d out/base $(find base/src -name '*.java')
+javac -cp out/base -d out/cap01 $(find cap01-prototipo/src -name '*.java')
+java -cp out/base:out/cap01 br.com.mvbos.lgj.UmJogo
+```
+
+Para iniciar outra demonstração do capítulo 1, substitua `br.com.mvbos.lgj.UmJogo` pela classe desejada, como `Interativo`, `Interativo2`, `InterativoMouse`, `AnimacaoTela`, `AnimaTelaDesenho` ou `Janela`.

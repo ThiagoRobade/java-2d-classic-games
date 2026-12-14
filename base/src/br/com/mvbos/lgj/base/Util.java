@@ -2,7 +2,7 @@ package br.com.mvbos.lgj.base;
 
 public class Util {
 
-    public static boolean colide(Elemento a, Elemento b) {
+    public static boolean colide(final Elemento a, final Elemento b) {
         if (!a.isAtivo() || !b.isAtivo()) {
             return false;
         }
@@ -15,11 +15,7 @@ public class Util {
         final int paA = a.getPy() + a.getAltura();
         final int paB = b.getPy() + b.getAltura();
 
-        if (plA > b.getPx() && a.getPx() < plB
-                && paA > b.getPy() && a.getPy() < paB) {
-            return true;
-        }
-
-        return false;
+        return plA > b.getPx() && a.getPx() < plB
+                && paA > b.getPy() && a.getPy() < paB;
     }
 }

@@ -13,6 +13,15 @@ build/
 *.iws
 *.ipr
 
+# Project configuration required to build the supported modules
+!.idea/
+.idea/*
+!.idea/misc.xml
+!.idea/compiler.xml
+!a-logica-do-jogo-java.iml
+!base/base.iml
+!cap01-prototipo/cap01-prototipo.iml
+
 # Eclipse / NetBeans (caso abra em outra IDE)
 .classpath
 .project

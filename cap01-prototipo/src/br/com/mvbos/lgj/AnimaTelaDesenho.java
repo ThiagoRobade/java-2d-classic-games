@@ -4,13 +4,17 @@ import javax.swing.*;
 import java.awt.*;
 
 public class AnimaTelaDesenho extends JFrame {
+    private static final long serialVersionUID = 1L;
 
-    private JPanel tela;
+    private final JPanel tela;
 
     public AnimaTelaDesenho() {
         tela = new JPanel() {
+            private static final long serialVersionUID = 1L;
+
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 g.setColor(Color.BLUE);
                 g.drawLine(0, 240, 640, 240);
                 g.drawRect(10, 25, 20, 20);

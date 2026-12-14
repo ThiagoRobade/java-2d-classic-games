@@ -4,8 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 
 public class AnimacaoTela extends JFrame {
-    private JPanel tela;
-    private int fps = 1000 / 20; // 50
+    private static final long serialVersionUID = 1L;
+    private static final int FPS = 1000 / 20;
+
+    private final JPanel tela;
     private int ct; // contador
     private boolean anima = true;
 
@@ -17,7 +19,7 @@ public class AnimacaoTela extends JFrame {
                 ct++;
                 tela.repaint();
 
-                prxAtualizacao = System.currentTimeMillis() + fps;
+                prxAtualizacao = System.currentTimeMillis() + FPS;
 
                 if (ct == 100)
                     anima = false;
@@ -27,8 +29,11 @@ public class AnimacaoTela extends JFrame {
 
     public AnimacaoTela() {
         tela = new JPanel() {
+            private static final long serialVersionUID = 1L;
+
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 // Limpando os desenhos anteriores
                 g.setColor(Color.WHITE);
                 g.fillRect(0, 0, tela.getWidth(),
@@ -58,7 +63,7 @@ public class AnimacaoTela extends JFrame {
     }
 
     public static void main(String[] args) {
-        AnimacaoTela anima = new AnimacaoTela();
+        var anima = new AnimacaoTela();
         anima.iniciaAnimacao();
     }
 }

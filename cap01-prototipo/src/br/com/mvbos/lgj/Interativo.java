@@ -6,12 +6,13 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class Interativo extends JFrame {
-    private JPanel tela;
+    private static final long serialVersionUID = 1L;
+    private static final int FPS = 1000 / 20;
+
+    private final JPanel tela;
     private int px;
     private int py;
     private boolean jogando = true;
-
-    private final int FPS = 1000 / 20; // 50
 
     public void inicia() {
         long prxAtualizacao = 0;
@@ -43,36 +44,39 @@ public class Interativo extends JFrame {
             @Override
             //Evento para tecla pressionada
             public void keyPressed(KeyEvent keyEvent) {
-                int tecla = keyEvent.getKeyCode();
+                var tecla = keyEvent.getKeyCode();
                 switch (tecla) {
-                    case KeyEvent.VK_ESCAPE:
+                    case KeyEvent.VK_ESCAPE -> {
                         // Tecla ESC
                         jogando = false;
                         dispose(); // para fechar a janela
-                        break;
-                    case KeyEvent.VK_UP:
+                    }
+                    case KeyEvent.VK_UP -> {
                         // Seta para cima
                         py--;
-                        break;
-                    case KeyEvent.VK_DOWN:
+                    }
+                    case KeyEvent.VK_DOWN -> {
                         // Seta para baixo
                         py++;
-                        break;
-                    case KeyEvent.VK_LEFT:
+                    }
+                    case KeyEvent.VK_LEFT -> {
                         // Seta para esquerda
                         px--;
-                        break;
-                    case KeyEvent.VK_RIGHT:
+                    }
+                    case KeyEvent.VK_RIGHT -> {
                         // Seta para direita
                         px++;
-                        break;
+                    }
                 }
             }
         });
 
         tela = new JPanel() {
+            private static final long serialVersionUID = 1L;
+
             @Override
             public void paintComponent(Graphics g) {
+                super.paintComponent(g);
                 g.setColor(Color.WHITE);
                 g.fillRect(0, 0,
                         tela.getWidth(), tela.getHeight());
@@ -94,7 +98,7 @@ public class Interativo extends JFrame {
     }
 
     public static void main(String[] args) {
-        Interativo jogo = new Interativo();
+        var jogo = new Interativo();
         jogo.inicia();
     }
 }
