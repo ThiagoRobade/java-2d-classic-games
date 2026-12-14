@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/a-logica-do-jogo-java.iml" filepath="$PROJECT_DIR$/a-logica-do-jogo-java.iml" />
+      <module fileurl="file://$PROJECT_DIR$/base/base.iml" filepath="$PROJECT_DIR$/base/base.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cap01-prototipo/cap01-prototipo.iml" filepath="$PROJECT_DIR$/cap01-prototipo/cap01-prototipo.iml" />
+    </modules>
+  </component>
+</project>

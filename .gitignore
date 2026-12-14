@@ -1,33 +1,214 @@
-# Arquivos compilados Java
+# ============================================
+# Java / Compilação
+# ============================================
 *.class
 *.jar
 *.war
 *.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
 out/
 bin/
 build/
+target/
+classes/
+*.log
 
+# ============================================
 # IntelliJ IDEA
+# ============================================
 .idea/
 *.iml
 *.iws
 *.ipr
+*.ipr.xml
+*.iml.xml
 
-# Project configuration required to build the supported modules
+# Arquivos de configuração que devem ser versionados
 !.idea/
 .idea/*
 !.idea/misc.xml
 !.idea/compiler.xml
+!.idea/vcs.xml
+!.idea/modules.xml
+!.idea/encodings.xml
+!.idea/codeStyles/
+!.idea/codeStyles/Project.xml
 !a-logica-do-jogo-java.iml
 !base/base.iml
 !cap01-prototipo/cap01-prototipo.iml
 
-# Eclipse / NetBeans (caso abra em outra IDE)
+# Exceções do IntelliJ que NÃO devem ser versionadas
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/runConfigurations/
+.idea/dictionaries/
+.idea/caches/
+.idea/libraries/
+.idea/jarRepositories.xml
+.idea/remote-targets.xml
+.idea/WebServers.xml
+.idea/httpRequests/
+.idea/aws.xml
+.idea/terraform/
+.idea/kubernetes/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/dataSources.xml
+.idea/sqlDataSources.xml
+.idea/dynamic.xml
+.idea/uiDesigner.xml
+.idea/mongoSettings.xml
+.idea/gradle.xml
+.idea/maven.xml
+.idea/jps/
+.idea/compiler.xml.bak
+
+# ============================================
+# Eclipse / NetBeans
+# ============================================
 .classpath
 .project
 .settings/
 nbproject/
+nb-configuration.xml
+*.launch
+*.nbattrs
+*.pom.xml.bak
 
+# ============================================
+# Maven / Gradle
+# ============================================
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.gradle/
+
+# Wrapper files are required to build from a clean checkout
+!.mvn/wrapper/maven-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# ============================================
 # Sistema Operacional
+# ============================================
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
 Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================
+# Editores / Ferramentas
+# ============================================
+*.swp
+*.swo
+*~
+.vscode/
+.history/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+.zed/
+*.emacs
+*_flymake.*
+*.vi
+.brackets.json
+
+# ============================================
+# Logs e temporários
+# ============================================
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.pid
+*.seed
+*.pid.lock
+logs/
+tmp/
+temp/
+.tmp/
+
+# ============================================
+# Cobertura / testes
+# ============================================
+jacoco.exec
+*.exec
+coverage/
+.nyc_output/
+test-results/
+surefire-reports/
+failsafe-reports/
+
+# ============================================
+# Assets gerados / cache
+# ============================================
+assets/cache/
+assets/tmp/
+*.cache
+.cache/
+
+# ============================================
+# Segredos e configurações locais
+# ============================================
+.env
+.env.*
+!.env.example
+*.local
+local.properties
+secrets.properties
+credentials.json
+
+# ============================================
+# JDK / Ferramentas Java
+# ============================================
+.hotcode/
+.jdks/
+.jdt/
+.jdt.launching/
+.recommenders/
+sts/
+.springBeans/
+*.jdt
+*.jdt.launching
+*.classpath
+*.project
+
+# ============================================
+# IntelliJ - arquivos de run/debug
+# ============================================
+*.run.xml
+*.debug.xml
+*.profiles.xml
+
+# ============================================
+# XFCE / Linux Mint específicos
+# ============================================
+*.desktop.bak
+*.xfce4/
+.thunar/
+*.directory
